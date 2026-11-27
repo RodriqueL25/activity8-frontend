@@ -1,0 +1,530 @@
+/* =====================================================
+   FixIt Campus | styles.css
+   Theme: clean light + bold orange accent
+   Sections:
+     1. Design tokens (colours, spacing)
+     2. Base / reset
+     3. Layout helpers
+     4. Header + navigation
+     5. Hero + statistics
+     6. Buttons
+     7. Cards + forms
+     8. Messages
+     9. Record cards + badges
+    10. About + footer
+    11. Dialogs
+    12. Responsive (narrow screens)
+   ===================================================== */
+
+
+/* ---------- 1. DESIGN TOKENS ----------
+   Change a colour here and it updates everywhere. */
+:root {
+  --accent:        #ff5a1f;   /* bold orange: main accent */
+  --accent-dark:   #d9440d;   /* darker orange: hover state */
+  --accent-soft:   #fff0e8;   /* very light orange: backgrounds */
+  --ink:           #0f1b2d;   /* deep navy: main text */
+  --ink-soft:      #52607a;   /* softer text: labels, hints */
+  --bg:            #faf8f5;   /* warm off-white page background */
+  --surface:       #ffffff;   /* cards */
+  --line:          #e6e1d9;   /* borders */
+  --focus:         #1456a0;   /* keyboard focus ring (from the brief) */
+
+  --danger:        #c62828;
+  --danger-soft:   #fdecec;
+  --success:       #1b7a46;
+  --success-soft:  #e6f5ec;
+
+  --radius:        14px;
+  --shadow:        0 6px 24px rgba(15, 27, 45, 0.07);
+  --gap:           1rem;
+}
+
+
+/* ---------- 2. BASE / RESET ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;       /* nav links glide to sections */
+  scroll-padding-top: 80px;      /* keeps headings clear of the sticky header */
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -0.02em; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.15rem; }
+p  { margin: 0 0 1rem; }
+a  { color: inherit; }
+
+/* Make form controls use the page font (from the brief) */
+input, select, textarea, button { font: inherit; }
+
+/* The HTML "hidden" attribute must always win */
+[hidden] { display: none !important; }
+
+/* Visible keyboard focus on everything interactive */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 3. LAYOUT HELPERS ---------- */
+.container {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+/* Skip link: hidden until a keyboard user tabs onto it */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 8px;
+  z-index: 100;
+}
+.skip-link:focus { top: 1rem; }
+
+
+/* ---------- 4. HEADER + NAVIGATION ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 248, 245, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  padding-block: 0.8rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  transform: rotate(-6deg);      /* small playful tilt */
+}
+
+.nav-list {
+  display: flex;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-list a:hover {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+
+/* ---------- 5. HERO + STATISTICS ---------- */
+.hero {
+  padding-block: clamp(3rem, 8vw, 6rem);
+  background:
+    radial-gradient(circle at 90% 0%, var(--accent-soft) 0%, transparent 45%),
+    var(--bg);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 0.8rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero-text {
+  max-width: 55ch;
+  margin-bottom: 1.6rem;
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats li {
+  padding: 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.stat-number {
+  display: block;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+
+/* ---------- 6. BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.3rem;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s, border-color 0.2s;
+}
+.btn:hover  { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-dark); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn-ghost:hover { border-color: var(--ink); }
+
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: #a31f1f; }
+
+/* Smaller buttons used on record cards */
+.btn-small {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+  border-radius: 8px;
+}
+
+
+/* ---------- 7. CARDS + FORMS ---------- */
+.manage { padding-block: 3rem; }
+.manage > .container > h2 { margin-bottom: 1.2rem; }
+
+.manage-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;   /* form on the left, list on the right */
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.card {
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Form stays visible while scrolling long lists (desktop only) */
+.form-card { position: sticky; top: 90px; }
+
+.field { margin-bottom: 1rem; }
+
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+input[type="text"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 0.2s;
+}
+
+input:hover, select:hover, textarea:hover { border-color: #cfc8bc; }
+textarea { resize: vertical; }
+
+/* Red border when validation fails (class added by app.js) */
+.is-invalid { border-color: var(--danger) !important; }
+
+.field-error {
+  display: block;
+  min-height: 1.1em;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.field-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.counter {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.form-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+/* Banner shown while editing a record */
+.edit-banner {
+  padding: 0.6rem 0.9rem;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* Search + filter row */
+.toolbar {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--gap);
+}
+
+.result-count {
+  margin: 0 0 1rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.empty-state {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--ink-soft);
+  background: var(--bg);
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+}
+
+
+/* ---------- 8. MESSAGES ---------- */
+.message {
+  margin-bottom: 1.2rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 10px;
+  font-weight: 600;
+  border-left: 5px solid;
+}
+.message--success { background: var(--success-soft); color: var(--success); border-color: var(--success); }
+.message--error   { background: var(--danger-soft);  color: var(--danger);  border-color: var(--danger); }
+
+
+/* ---------- 9. RECORD CARDS + BADGES ----------
+   app.js will build these cards (Step 5). */
+.record-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+
+.record-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.1rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--line);   /* colour changes with status */
+  border-radius: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.record-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+.record-card--pending   { border-top-color: #f2a413; }
+.record-card--progress  { border-top-color: var(--focus); }
+.record-card--completed { border-top-color: var(--success); }
+
+.record-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.record-id {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.record-title { margin: 0; font-size: 1.05rem; word-break: break-word; }
+
+.record-category {
+  align-self: flex-start;
+  padding: 0.1rem 0.6rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.record-desc {
+  flex: 1;
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+  word-break: break-word;
+}
+
+.record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+
+/* Status badges */
+.badge {
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.badge--pending   { background: #fff3d6; color: #8a5a00; }
+.badge--progress  { background: #e3eefb; color: var(--focus); }
+.badge--completed { background: var(--success-soft); color: var(--success); }
+
+
+/* ---------- 10. ABOUT + FOOTER ---------- */
+.about { padding-block: 2rem 4rem; }
+.about > .container > h2 { margin-bottom: 1.2rem; }
+
+.about-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.7rem 1.5rem;
+  margin: 0;
+}
+.about-list dt { font-weight: 800; color: var(--accent-dark); }
+.about-list dd { margin: 0; }
+
+.site-footer {
+  padding-block: 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #c9d1de;
+  background: var(--ink);
+}
+.site-footer p { margin: 0; }
+.about-list a { color: var(--accent-dark); font-weight: 700; }
+
+
+/* ---------- 11. DIALOGS (view details + confirm delete) ---------- */
+dialog {
+  width: min(480px, 100% - 2rem);
+  padding: 1.6rem;
+  color: var(--ink);
+  background: #fff;
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(15, 27, 45, 0.3);
+}
+dialog::backdrop { background: rgba(15, 27, 45, 0.55); }
+
+.detail-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.6rem 1.2rem;
+  margin: 1rem 0;
+}
+.detail-list dt { font-weight: 800; color: var(--ink-soft); }
+.detail-list dd { margin: 0; word-break: break-word; }
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+
+/* ---------- 12. RESPONSIVE ---------- */
+
+/* Tablets: stack the form above the list */
+@media (max-width: 900px) {
+  .manage-layout { grid-template-columns: 1fr; }
+  .form-card { position: static; }
+}
+
+/* Phones (the brief's 640px breakpoint) */
+@media (max-width: 640px) {
+  .record-grid { grid-template-columns: 1fr; }
+  .toolbar     { grid-template-columns: 1fr; }
+  .stats       { grid-template-columns: 1fr 1fr; }
+  .header-inner { flex-direction: column; }
+  .nav-list a  { padding: 0.45rem 0.7rem; font-size: 0.92rem; }
+  .about-list  { grid-template-columns: 1fr; }
+  .about-list dd { margin-bottom: 0.6rem; }
+}

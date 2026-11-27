@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FixIt Campus | Campus Maintenance Requests</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+  <!-- Lets keyboard users jump straight past the navigation -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ============ HEADER + NAVIGATION ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-name">FixIt Campus</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#manage">Manage Records</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ============ SECTION 1: HOME ============ -->
+    <section id="home" class="hero">
+      <div class="container">
+        <p class="eyebrow">Mulungushi University</p>
+        <h1>Campus Maintenance Requests</h1>
+        <p class="hero-text">
+          Spotted a broken light, a leaking tap or a damaged desk? Report it here,
+          follow its progress and keep the campus in good shape.
+        </p>
+        <a class="btn btn-primary" href="#manage">Report or manage a request</a>
+
+        <!-- Live statistics (filled in by app.js) -->
+        <ul class="stats" aria-label="Request summary">
+          <li><span class="stat-number" id="stat-total">0</span><span class="stat-label">Total</span></li>
+          <li><span class="stat-number" id="stat-pending">0</span><span class="stat-label">Pending</span></li>
+          <li><span class="stat-number" id="stat-progress">0</span><span class="stat-label">In progress</span></li>
+          <li><span class="stat-number" id="stat-completed">0</span><span class="stat-label">Completed</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 2: MANAGE RECORDS ============ -->
+    <section id="manage" class="manage">
+      <div class="container">
+        <h2>Manage Records</h2>
+
+        <!-- Message area: success / error notices appear here (app.js) -->
+        <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+        <div class="manage-layout">
+
+          <!-- ---------- FORM CARD (add / edit) ---------- -->
+          <div class="card form-card">
+            <h3 id="form-title">Add a new request</h3>
+            <p id="edit-banner" class="edit-banner" hidden></p>
+
+            <!-- novalidate: we show our own friendly messages instead of the browser's -->
+            <form id="record-form" novalidate>
+
+              <div class="field">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" placeholder="e.g. Broken classroom light" autocomplete="off">
+                <span class="field-error" id="title-error"></span>
+              </div>
+
+              <div class="field">
+                <label for="category">Category</label>
+                <!-- Input + datalist: suggests categories but still allows typing your own -->
+                <input type="text" id="category" name="category" list="category-options" placeholder="e.g. Electrical" autocomplete="off">
+                <datalist id="category-options">
+                  <option value="Electrical">
+                  <option value="Plumbing">
+                  <option value="Furniture">
+                  <option value="Cleaning">
+                  <option value="Security">
+                </datalist>
+                <span class="field-error" id="category-error"></span>
+              </div>
+
+              <div class="field">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" placeholder="Describe the problem and where it is."></textarea>
+                <div class="field-meta">
+                  <span class="field-error" id="description-error"></span>
+                  <span class="counter" id="description-counter">0 / 300</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                  <option value="Pending">Pending</option>
+                  <option value="In progress">In progress</option>
+                  <option value="Completed">Completed</option>
+                </select>
+                <span class="field-error" id="status-error"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="submit-btn">Save request</button>
+                <button type="button" class="btn btn-ghost" id="cancel-edit-btn" hidden>Cancel Edit</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- ---------- RECORDS CARD (search, filter, list) ---------- -->
+          <div class="card records-card">
+            <h3>All requests</h3>
+
+            <!-- Search + filter toolbar -->
+            <div class="toolbar">
+              <div class="field">
+                <label for="search">Search by title</label>
+                <input type="search" id="search" placeholder="Type to search...">
+              </div>
+              <div class="field">
+                <label for="filter-status">Filter by status</label>
+                <select id="filter-status">
+                  <option value="All">All statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="In progress">In progress</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Number of records currently displayed -->
+            <p class="result-count" id="result-count" aria-live="polite"></p>
+
+            <!-- Record cards are inserted here by app.js -->
+            <div id="record-list" class="record-grid"></div>
+
+            <!-- Shown when there is nothing to display -->
+            <p id="empty-state" class="empty-state" hidden></p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 3: ABOUT ============ -->
+    <section id="about" class="about">
+      <div class="container">
+        <h2>About</h2>
+        <div class="card about-card">
+          <dl class="about-list">
+          <dt>Project name</dt>
+          <dd>FixIt Campus</dd>
+           <dt>Student number</dt>
+            <dd>202503470</dd>
+           <dt>How to use</dt>
+            <dd>Use the form under Manage Records to add a request. Use View, Edit and Delete on any card, and search by title or filter by status to find requests.</dd>
+            <dt>Data note</dt>
+           <dd>This version saves records in a shared online database through the FixIt Campus API.</dd>
+         <dt>Backend links</dt>
+       <dd>
+    <a href="https://fixit-campus-api.onrender.com/" target="_blank" rel="noopener">API guide</a> &middot;
+    <a href="https://fixit-campus-api.onrender.com/health" target="_blank" rel="noopener">Health check</a>
+  </dd>
+</dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>ICT251 Activity 6 &middot; FixIt Campus &middot; Made-up demonstration data only.</p>
+    </div>
+  </footer>
+
+  <!-- ============ DIALOG: VIEW FULL DETAILS ============ -->
+  <dialog id="view-dialog" aria-labelledby="view-title">
+    <h3 id="view-title">Request details</h3>
+    <dl class="detail-list" id="view-details"></dl>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-primary" id="view-close-btn">Close</button>
+    </div>
+  </dialog>
+
+  <!-- ============ DIALOG: CONFIRM DELETE ============ -->
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <h3 id="delete-title">Delete this request?</h3>
+    <p id="delete-text"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-ghost" id="delete-cancel-btn">Keep it</button>
+      <button type="button" class="btn btn-danger" id="delete-confirm-btn">Yes, delete</button>
+    </div>
+  </dialog>
+
+  <!-- JavaScript loads as a module (required by the brief) -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
